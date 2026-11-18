@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <cmath>
+#include <stdexcept>
 // gravitational simulation of three cosmical bodies
 // to compute their position 
 const double G=6.6743e-11;
@@ -55,14 +56,27 @@ void stepVerlet(Object* b, int N, double dt) {
 
 double totalEnergy(Object* b, int N) {
     double Ek = 0.0, Ep = 0.0;
+
     for (int i = 0; i < N; i++)
-        Ek += 0.5*b[i].m*(b[i].vx*b[i].vx + b[i].vy*b[i].vy);
+        Ek += 0.5 * b[i].m *
+              (b[i].vx * b[i].vx + b[i].vy * b[i].vy);
+
     for (int i = 0; i < N; i++)
-        for (int j = i+1; j < N; j++) {
-            double dx = b[i].x-b[j].x, dy = b[i].y-b[j].y;
-            double r  = sqrt(dx*dx+dy*dy);
+        for (int j = i + 1; j < N; j++) {
+            double dx = b[i].x - b[j].x;
+            double dy = b[i].y - b[j].y;
+            double r2 = dx * dx + dy * dy;
+
+            if (r2 < 1e-40) {
+                throw std::runtime_error(
+                    "Cannot calculate energy: bodies have coincident positions"
+                );
+            }
+
+            double r = sqrt(r2);
             Ep -= G * b[i].m * b[j].m / r;
         }
+
     return Ek + Ep;
 }
 
