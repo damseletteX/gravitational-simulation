@@ -2,48 +2,36 @@
 
 # 🚗 Find the Tesla Roadster
 
-**A small orbital-mechanics experiment estimating the trajectory of the Tesla Roadster launched into space in 2018.**
+**A small C++ orbital-mechanics experiment.**
 
 [![C++](https://img.shields.io/badge/C%2B%2B-17-blue?logo=cplusplus)](https://isocpp.org/)
 [![Platform](https://img.shields.io/badge/platform-Windows%2011-0078D4?logo=windows)](https://www.microsoft.com/windows)
 
-[← Back to the main project](../README.md) · [Русская версия](README.ru.md) · [Releases / Windows downloads](https://github.com/damseletteX/gravitational-simulation/releases)
+[← Main project](../README.md) · [Windows download](https://github.com/damseletteX/gravitational-simulation/releases/download/v0.1/WhereIsTesla.exe) · [All releases](https://github.com/damseletteX/gravitational-simulation/releases)
 
 </div>
 
 ## About
 
-`WhereIsTesla.cpp` models the Sun, Earth, and Tesla Roadster in a simplified two-dimensional gravitational system. The Roadster's initial state is derived from the orbital parameters hard-coded in the source file:
+`WhereIsTesla.cpp` models the Sun, Earth, and Tesla Roadster in a simplified 2D gravitational system. It uses orbital parameters defined in the source code and the **Velocity Verlet** method with a one-hour time step. The program prints yearly positions and distances over a 100-year simulation.
 
-- semi-major axis: 1.3251 AU;
-- eccentricity: 0.2559073;
-- orbital period: 557.165 days;
-- longitude of ascending node: 316.92°;
-- argument of periapsis: 177.75°.
+This is an educational experiment, **not a live tracker**. Its results are not the Roadster's precise current coordinates.
 
-The initial position is set at periapsis. The program then advances the system with the Velocity Verlet method using a one-hour time step and prints yearly orbital coordinates and distances for a 100-year integration.
+## Download for Windows 11
 
-This is an educational numerical experiment, **not a live tracker**. Its output depends on the selected orbital elements, epoch assumptions, and simplified 2D model; it should not be interpreted as the Roadster's precise current location.
+[Download WhereIsTesla.exe](https://github.com/damseletteX/gravitational-simulation/releases/download/v0.1/WhereIsTesla.exe) from release **v0.1**.
 
-## Build and run
+## Build from source
 
-Requires a C++17-compatible compiler (for example, MinGW-w64 GCC or MSVC).
-
-With MinGW-w64:
+Requires a C++17 compiler:
 
 ```bash
-g++ -std=c++17 -O2 -Wall -Wextra WhereIsTesla.cpp -o where_is_tesla.exe
-./where_is_tesla.exe
+g++ -std=c++17 -O2 WhereIsTesla.cpp -o WhereIsTesla.exe
 ```
 
-On Windows, run `where_is_tesla.exe` from Command Prompt or PowerShell.
-
-## Prebuilt Windows 11 binaries
-
-Check the [GitHub Releases page](https://github.com/damseletteX/gravitational-simulation/releases) for downloadable builds. No release assets are currently published; compile from source using the command above until a Windows binary is attached to a release.
+Run `WhereIsTesla.exe` from Command Prompt or PowerShell.
 
 ## Source
 
 - [WhereIsTesla.cpp](WhereIsTesla.cpp)
-- [Main gravitational simulation](../cosmos.cpp)
-- [Main project documentation](../README.md)
+- [Main simulation](../cosmos.cpp)
