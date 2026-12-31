@@ -1,6 +1,6 @@
 <div align="center">
 
-# ☀️ Gravitational Simulation
+# Gravitational Simulation of the N-body problem
 
 **A 2D C++ simulation of the Sun–Earth–Moon system using Newtonian gravity and Velocity Verlet.**
 
@@ -15,7 +15,7 @@
 
 This repository contains two independent C++ programs:
 
-- **`cosmos.cpp`** simulates the Sun, Earth, and Moon as a three-body system over ten simulated years. It also includes a separate Earth–Moon calculation for checking energy behaviour.
+- **`cosmos.cpp`** simulates the Sun, Earth, and Moon as a three-body system over ten simulated years. It also includes a separate Earth–Moon calculation for checking energy behavior.
 - **`Find-Tesla-Roadster/`** estimates the trajectory of the Tesla Roadster in a simplified Sun–Earth–Tesla model.
 
 Both programs use Newtonian gravity and the **Velocity Verlet** integration method. The models are two-dimensional and intended for educational and numerical experiments, not precise astronomical predictions.
@@ -49,7 +49,6 @@ g++ -std=c++17 -O2 Find-Tesla-Roadster/WhereIsTesla.cpp -o WhereIsTesla.exe
 ## Plots
 
 The [plots directory](plots/) contains figures and the Python script used to generate them:
-
 - [Convergence](plots/graph1_convergence.png)
 - [Method comparison](plots/graph2_comparison.png)
 - [10-year energy stability](plots/graph3_stability_10y.png)
