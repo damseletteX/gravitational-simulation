@@ -1,14 +1,14 @@
 #include <stdio.h>
 #include <cmath>
 
-const double PI      = acos(-1.0);
-const double G       = 6.6743e-11;
-const double M_SUN   = 1.989e30;
+const double PI = acos(-1.0);
+const double G = 6.6743e-11;
+const double M_SUN = 1.989e30;
 const double M_EARTH = 5.972e24;
 const double M_TESLA = 1250.0;      
-const double AU      = 1.496e11;     // meters
+const double AU = 1.496e11;     // meters
 
-// Orbital elements from your snippet
+// from some website 'find tesla roadster'
 const double A_TESLA_AU     = 1.3251;
 const double ECC_TESLA      = 0.2559073;
 const double PERIOD_TESLA_D = 557.165;
@@ -41,7 +41,6 @@ double solveKepler(double M, double e) {
     return E;
 }
 
-// Initialize Roadster state (in SI units: m and m/s) at `days_since_periapsis`
 void initTeslaFromElements(Body& tesla, double days_since_periapsis) {
     double a = A_TESLA_AU * AU;
     double e = ECC_TESLA;
@@ -56,7 +55,7 @@ void initTeslaFromElements(Body& tesla, double days_since_periapsis) {
     double sqrt_1_e2 = sqrt(1.0 - e * e);
     double r = a * (1.0 - e * cosE);
 
-    // Position and velocity in orbital frame
+    //position and velocity in orbital frame
     double x_orb = a * (cosE - e);
     double y_orb = a * sqrt_1_e2 * sinE;
 
@@ -64,7 +63,7 @@ void initTeslaFromElements(Body& tesla, double days_since_periapsis) {
     double vx_orb = -v_factor * sinE;
     double vy_orb =  v_factor * sqrt_1_e2 * cosE;
 
-    // Rotate into 2D ecliptic frame by varpi = Omega + arg_peri
+    //rotate into 2D ecliptic frame by varpi = Omega + arg_peri
     double varpi = (OMEGA_DEG + ARG_PERI_DEG) * PI / 180.0;
     double c = cos(varpi);
     double s = sin(varpi);
@@ -135,7 +134,7 @@ int main() {
 
     const double dt = 3600.0;                
     const int years = 100;
-    const int steps_per_year = 365 * 24;
+    const int steps_per_year = 365.25 * 24;
     const int total_steps = years * steps_per_year;
 
     printf("%-5s | %-10s %-10s | %-10s %-10s | %-10s | %-12s\n",
