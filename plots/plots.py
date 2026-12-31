@@ -9,9 +9,7 @@ plt.rcParams['figure.dpi'] = 300
 plt.rcParams['savefig.bbox'] = 'tight'
 plt.rcParams['savefig.pad_inches'] = 0.1
 
-# ==============================================================================
-# ГРАФИК 1: Сходимость метода Верле (ИСПРАВЛЕННАЯ ВЕРСИЯ)
-# ==============================================================================
+# 1: Сходимость метода Верле (ИСПРАВЛЕННАЯ ВЕРСИЯ)
 def plot_convergence():
     dt = np.array([7200, 3600, 1800, 900])
     drift = np.array([4.66e-6, 1.17e-6, 2.94e-7, 7.34e-8])
@@ -32,21 +30,15 @@ def plot_convergence():
     ax.grid(True, which="both", ls="-", alpha=0.4, linewidth=0.5)
     ax.legend(loc='upper left', fontsize=12, framealpha=0.9)
     
-    # РЕШЕНИЕ 1: Использовать научную нотацию с множителем
     ax.set_xticks(dt)
     ax.set_xticklabels([f'{d/1000:.0f}×10³' for d in dt], fontsize=11)
-    
-    # Альтернатива: повернуть метки (раскомментируйте, если нужно)
-    # plt.xticks(rotation=45, ha='right')
     
     plt.tight_layout()
     plt.savefig('graph1_convergence.pdf', format='pdf', dpi=300)
     plt.savefig('graph1_convergence.png', format='png', dpi=300)
     plt.show()
 
-# ==============================================================================
 # ГРАФИК 2: Сравнение методов
-# ==============================================================================
 def plot_method_comparison():
     steps = np.linspace(0, 700, 100)
     
@@ -72,9 +64,7 @@ def plot_method_comparison():
     plt.savefig('graph2_comparison.png', format='png', dpi=300)
     plt.show()
 
-# ==============================================================================
 # ГРАФИК 3: Долгосрочная стабильность
-# ==============================================================================
 def plot_long_term_stability():
     years = np.array([1, 2, 3, 4, 5, 6, 7, 8, 9, 10])
     drift_10y = np.array([4.46, 4.49, 4.53, 4.52, 4.45, 4.51, 4.52, 4.47, 4.49, 4.44]) * 1e-10
@@ -100,9 +90,7 @@ def plot_long_term_stability():
     plt.savefig('graph3_stability_10y.png', format='png', dpi=300)
     plt.show()
 
-# ==============================================================================
 # ГРАФИК 4: Анализ расстояния Земля-Луна
-# ==============================================================================
 def plot_distance_analysis():
     categories = ['Модель\n(круговые орбиты)', 'Реальные\nданные']
     mean_distances = [377400, 384400]
@@ -139,7 +127,6 @@ def plot_distance_analysis():
     plt.savefig('graph4_distance_analysis.png', format='png', dpi=300)
     plt.show()
 
-# Запуск генерации
 if __name__ == "__main__":
     print("Генерация Графика 1: Сходимость метода...")
     plot_convergence()
